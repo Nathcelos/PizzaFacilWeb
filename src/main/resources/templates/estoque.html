@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - Pizza Fácil</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Controle de Estoque</h1>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+        <section id="secaoCadastroEstoque">
+            <h2>Cadastrar item no estoque</h2>
+
+            <form id="formEstoque">
+
+                <label for="nomeItem">Nome do item:</label>
+                <input type="text" id="nomeItem" required>
+
+                <label for="categoriaItem">Categoria:</label>
+                <select id="categoriaItem" required>
+                    <option value="">Selecione</option>
+                    <option value="ingredientes">Ingredientes</option>
+                    <option value="bebidas">Bebidas</option>
+                    <option value="embalagens">Embalagens</option>
+                    <option value="outros">Outros</option>
+                </select>
+
+                <label for="quantidadeItem">Quantidade em estoque:</label>
+                <input type="number" id="quantidadeItem" min="0" step="0.01" required>
+
+                <label for="unidadeItem">Unidade de medida:</label>
+                <select id="unidadeItem" required>
+                    <option value="">Selecione</option>
+                    <option value="kg">Quilograma (kg)</option>
+                    <option value="g">Grama (g)</option>
+                    <option value="litro">Litro (L)</option>
+                    <option value="ml">Mililitro (ml)</option>
+                    <option value="unidade">Unidade</option>
+                    <option value="pacote">Pacote</option>
+                </select>
+
+                <label for="estoqueMinimo">Estoque mínimo:</label>
+                <input type="number" id="estoqueMinimo" min="0" step="0.01" required>
+
+                <label for="fornecedorItem">Fornecedor:</label>
+                <input type="text" id="fornecedorItem">
+
+                <label for="validadeItem">Data de validade:</label>
+                <input type="date" id="validadeItem">
+
+                <button type="submit">Salvar item</button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Itens cadastrados</h2>
+
+            <label for="buscarEstoque">Buscar item:</label>
+            <input type="search" id="buscarEstoque"
+                   placeholder="Digite o nome do item">
+
+            <label for="filtroCategoria">Filtrar categoria:</label>
+            <select id="filtroCategoria">
+                <option value="">Todas as categorias</option>
+                <option value="ingredientes">Ingredientes</option>
+                <option value="bebidas">Bebidas</option>
+                <option value="embalagens">Embalagens</option>
+                <option value="outros">Outros</option>
+            </select>
+
+            <label for="filtroSituacao">Situação do estoque:</label>
+            <select id="filtroSituacao">
+                <option value="">Todas as situações</option>
+                <option value="normal">Estoque normal</option>
+                <option value="baixo">Estoque baixo</option>
+            </select>
+
+            <button type="button" id="limparPesquisaEstoque">
+                Limpar filtros
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Item</th>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                        <th>Estoque mínimo</th>
+                        <th>Fornecedor</th>
+                        <th>Validade</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaEstoque"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/estoque.js"></script>
+
+</body>
+</html>

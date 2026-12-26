@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Fácil | Entregas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Entregas</h1>
+        <p>Gerenciamento das entregas</p>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+
+        <section>
+            <h2>Resumo das entregas</h2>
+
+            <div class="dashboard-cards">
+                <article class="card">
+                    <h3>Aguardando saída</h3>
+                    <p id="totalAguardando">0</p>
+                </article>
+
+                <article class="card">
+                    <h3>Em andamento</h3>
+                    <p id="totalAndamento">0</p>
+                </article>
+
+                <article class="card">
+                    <h3>Entregas concluídas</h3>
+                    <p id="totalConcluidas">0</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Lista de entregas</h2>
+
+            <label for="buscarEntrega">Pesquisar entrega:</label>
+            <input type="search" id="buscarEntrega"
+                   placeholder="Número do pedido ou nome do cliente">
+
+            <label for="filtroEntrega">Filtrar por situação:</label>
+            <select id="filtroEntrega">
+                <option value="">Todas</option>
+                <option value="Pronto">Aguardando saída</option>
+                <option value="Saiu para entrega">Em andamento</option>
+                <option value="Concluído">Concluídas</option>
+            </select>
+
+            <button type="button" id="limparFiltrosEntrega">Limpar filtros</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>Telefone</th>
+                        <th>Endereço</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaEntregas">
+                    <tr>
+                        <td colspan="7">Carregando entregas...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Pizza Fácil &copy; 2026</p>
+    </footer>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/entregas.js"></script>
+
+</body>
+</html>

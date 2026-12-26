@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa - Pizza Fácil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Controle de Caixa</h1>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+
+        <section>
+            <h2>Abertura do caixa</h2>
+
+            <form id="formAberturaCaixa">
+                <label for="valorInicial">Valor inicial do caixa (R$):</label>
+                <input type="number" id="valorInicial"
+                       min="0" step="0.01" required>
+
+                <label for="responsavelCaixa">Responsável:</label>
+                <input type="text" id="responsavelCaixa" required>
+
+                <button type="submit" id="botaoAbrirCaixa">
+                    Abrir caixa
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Resumo do caixa</h2>
+
+            <p>Status: <strong id="statusCaixa">Fechado</strong></p>
+            <p>Responsável: <strong id="nomeResponsavel">-</strong></p>
+            <p>Valor inicial: <strong id="resumoValorInicial">R$ 0,00</strong></p>
+            <p>Total de entradas: <strong id="totalEntradas">R$ 0,00</strong></p>
+            <p>Total de saídas: <strong id="totalSaidas">R$ 0,00</strong></p>
+            <p>Saldo atual: <strong id="saldoAtual">R$ 0,00</strong></p>
+
+            <button type="button" id="botaoFecharCaixa" disabled>
+                Fechar caixa
+            </button>
+        </section>
+
+        <section>
+            <h2>Registrar movimentação</h2>
+
+            <form id="formMovimentacao">
+                <label for="tipoMovimentacao">Tipo:</label>
+                <select id="tipoMovimentacao" required>
+                    <option value="">Selecione</option>
+                    <option value="entrada">Entrada</option>
+                    <option value="saida">Saída</option>
+                </select>
+
+                <label for="descricaoMovimentacao">Descrição:</label>
+                <input type="text" id="descricaoMovimentacao" required>
+
+                <label for="valorMovimentacao">Valor (R$):</label>
+                <input type="number" id="valorMovimentacao"
+                       min="0.01" step="0.01" required>
+
+                <label for="formaPagamento">Forma de pagamento:</label>
+                <select id="formaPagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="PIX">PIX</option>
+                    <option value="Cartão de crédito">Cartão de crédito</option>
+                    <option value="Cartão de débito">Cartão de débito</option>
+                </select>
+
+                <button type="submit" id="botaoRegistrarMovimentacao">
+                    Registrar movimentação
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Histórico de movimentações</h2>
+
+            <label for="buscarMovimentacao">Buscar movimentação:</label>
+            <input type="search" id="buscarMovimentacao"
+                   placeholder="Digite uma descrição">
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th>Tipo</th>
+                        <th>Forma de pagamento</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaMovimentacoes">
+                    <tr>
+                        <td colspan="5">Nenhuma movimentação registrada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/caixa.js"></script>
+
+</body>
+</html>

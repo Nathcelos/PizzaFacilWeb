@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionários - Pizza Fácil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Gerenciamento de Funcionários</h1>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+        <section>
+            <h2 id="tituloFormulario">Cadastrar funcionário</h2>
+
+            <form id="formFuncionario">
+
+                <label for="nomeFuncionario">Nome completo:</label>
+                <input type="text" id="nomeFuncionario" required>
+
+                <label for="cpfFuncionario">CPF:</label>
+                <input type="text" id="cpfFuncionario"
+                       placeholder="000.000.000-00" required>
+
+                <label for="telefoneFuncionario">Telefone:</label>
+                <input type="tel" id="telefoneFuncionario"
+                       placeholder="(00) 00000-0000" required>
+
+                <label for="emailFuncionario">E-mail:</label>
+                <input type="email" id="emailFuncionario" required>
+
+                <label for="cargoFuncionario">Cargo:</label>
+                <select id="cargoFuncionario" required>
+                    <option value="">Selecione o cargo</option>
+                    <option value="gerente">Gerente</option>
+                    <option value="atendente">Atendente</option>
+                    <option value="cozinheiro">Cozinheiro</option>
+                    <option value="entregador">Entregador</option>
+                </select>
+
+                <label for="usuarioFuncionario">Nome de usuário:</label>
+                <input type="text" id="usuarioFuncionario" required>
+
+                <label for="senhaFuncionario">Senha:</label>
+                <input type="password" id="senhaFuncionario" required>
+
+                <label for="statusFuncionario">Situação:</label>
+                <select id="statusFuncionario" required>
+                    <option value="ativo">Ativo</option>
+                    <option value="inativo">Inativo</option>
+                </select>
+
+                <button type="submit" id="botaoSalvarFuncionario">
+                    Cadastrar funcionário
+                </button>
+
+                <button type="button" id="cancelarEdicaoFuncionario" hidden>
+                    Cancelar edição
+                </button>
+
+                <button type="button" id="limparFormularioFuncionario">
+                    Limpar
+                </button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Funcionários cadastrados</h2>
+
+            <label for="buscarFuncionario">Buscar funcionário:</label>
+            <input type="search" id="buscarFuncionario"
+                   placeholder="Digite nome, CPF ou usuário">
+
+            <label for="filtroCargo">Filtrar por cargo:</label>
+            <select id="filtroCargo">
+                <option value="">Todos os cargos</option>
+                <option value="gerente">Gerente</option>
+                <option value="atendente">Atendente</option>
+                <option value="cozinheiro">Cozinheiro</option>
+                <option value="entregador">Entregador</option>
+            </select>
+
+            <button type="button" id="limparFiltrosFuncionario">
+                Limpar filtros
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                        <th>Cargo</th>
+                        <th>Usuário</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaFuncionarios"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/funcionarios.js"></script>
+
+</body>
+</html>

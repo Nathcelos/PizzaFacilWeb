@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Fácil | Clientes</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Pizza Fácil</h1>
+        <p>Sistema de Gerenciamento</p>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+
+        <section>
+            <h2>Gerenciamento de Clientes</h2>
+            <p>Cadastre e consulte os clientes da pizzaria.</p>
+        </section>
+
+        <!-- Cadastro -->
+        <section>
+            <h2>Cadastrar Cliente</h2>
+
+            <form id="formCliente">
+
+                <div>
+                    <label for="nomeCliente">Nome completo:</label>
+                    <input type="text" id="nomeCliente"
+                        name="nomeCliente" required>
+                </div>
+
+                <div>
+                    <label for="cpfCliente">CPF:</label>
+                    <input type="text" id="cpfCliente"
+                        name="cpfCliente" placeholder="000.000.000-00" required>
+                </div>
+
+                <div>
+                    <label for="telefoneCliente">Telefone:</label>
+                    <input type="tel" id="telefoneCliente"
+                        name="telefoneCliente"
+                        placeholder="(00) 00000-0000" required>
+                </div>
+
+                <div>
+                    <label for="emailCliente">E-mail:</label>
+                    <input type="email" id="emailCliente"
+                        name="emailCliente">
+                </div>
+
+                <h3>Endereço</h3>
+
+                <div>
+                    <label for="cepCliente">CEP:</label>
+                    <input type="text" id="cepCliente"
+                        name="cepCliente">
+                </div>
+
+                <div>
+                    <label for="ruaCliente">Rua:</label>
+                    <input type="text" id="ruaCliente"
+                        name="ruaCliente" >
+                </div>
+
+                <div>
+                    <label for="numeroCliente">Número:</label>
+                    <input type="text" id="numeroCliente"
+                        name="numeroCliente" >
+                </div>
+
+                <div>
+                    <label for="bairroCliente">Bairro:</label>
+                    <input type="text" id="bairroCliente"
+                        name="bairroCliente" >
+                </div>
+
+                <div>
+                    <label for="complementoCliente">Complemento:</label>
+                    <input type="text" id="complementoCliente"
+                        name="complementoCliente">
+                </div>
+
+                <button type="submit" id="botaoSalvarCliente">
+                    Cadastrar Cliente
+                </button>
+                <button type="button" id="cancelarEdicao" hidden>
+                    Cancelar edição
+                </button>
+
+<button type="reset">Limpar</button>
+
+            </form>
+        </section>
+
+        <!-- Pesquisa -->
+        <section>
+            <h2>Consultar Clientes</h2>
+
+            <label for="pesquisaCliente">Pesquisar cliente:</label>
+<input type="search" id="pesquisaCliente"
+    placeholder="Digite nome, CPF ou telefone">
+
+<button type="button" id="botaoPesquisarCliente">
+    Pesquisar
+</button>
+
+<button type="button" id="limparPesquisaCliente">
+    Limpar pesquisa
+</button>
+        </section>
+
+        <!-- Listagem -->
+        <section>
+            <h2>Clientes Cadastrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                        <th>Endereço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaClientes">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Pizza Fácil &copy; 2026</p>
+    </footer>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/clientes.js"></script>
+
+</body>
+</html>

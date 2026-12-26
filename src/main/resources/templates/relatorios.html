@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Pizza Fácil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Relatórios</h1>
+        <p>Indicadores e desempenho da pizzaria</p>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+
+        <section>
+            <h2>Filtros de pesquisa</h2>
+
+            <form id="formFiltros">
+
+                <label for="dataInicial">Data inicial:</label>
+                <input type="date" id="dataInicial">
+
+                <label for="dataFinal">Data final:</label>
+                <input type="date" id="dataFinal">
+
+                <button type="submit">Gerar relatório</button>
+                <button type="button" id="limparFiltros">Limpar filtros</button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Resumo de vendas</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>Total de vendas</h3>
+                    <p id="totalVendas">R$ 0,00</p>
+                </article>
+
+                <article class="card">
+                    <h3>Pedidos realizados</h3>
+                    <p id="totalPedidos">0</p>
+                </article>
+
+                <article class="card">
+                    <h3>Ticket médio</h3>
+                    <p id="ticketMedio">R$ 0,00</p>
+                </article>
+
+                <article class="card">
+                    <h3>Pedidos cancelados</h3>
+                    <p id="totalCancelados">0</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Produtos mais vendidos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Quantidade vendida</th>
+                        <th>Total arrecadado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaProdutosVendidos">
+                    <tr>
+                        <td colspan="3">Nenhum produto vendido.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Vendas por forma de pagamento</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forma de pagamento</th>
+                        <th>Quantidade</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaPagamentos">
+                    <tr>
+                        <td colspan="3">Nenhuma venda registrada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Resumo financeiro</h2>
+
+            <p>Total de entradas: <strong id="relatorioEntradas">R$ 0,00</strong></p>
+            <p>Total de saídas: <strong id="relatorioSaidas">R$ 0,00</strong></p>
+            <p>Saldo: <strong id="relatorioSaldo">R$ 0,00</strong></p>
+
+            <button type="button" id="botaoImprimir">
+                Imprimir relatório
+            </button>
+        </section>
+
+    </main>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/relatorios.js"></script>
+
+</body>
+</html>

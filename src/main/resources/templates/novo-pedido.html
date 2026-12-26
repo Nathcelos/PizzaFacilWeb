@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Fácil | Pedido</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Pizza Fácil</h1>
+        <p>Sistema de Gerenciamento</p>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+        <section>
+            <h2 id="tituloFormularioPedido">Novo Pedido</h2>
+            <p id="descricaoFormularioPedido">Registre um novo pedido para o cliente.</p>
+        </section>
+
+        <form id="formPedido">
+
+            <section>
+                <h2>Dados do Cliente</h2>
+
+                <label for="cliente">Cliente:</label>
+                <input type="text" id="cliente" required>
+
+                <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+            </section>
+
+            <section>
+                <h2>Produtos do Pedido</h2>
+
+                <h3>Pizza</h3>
+
+                <label for="tipoPizza">Tipo de pizza:</label>
+                <select id="tipoPizza">
+                    <option value="inteira">Inteira</option>
+                    <option value="meio">Meio a meio</option>
+                </select>
+
+                <label for="saborPizza">Primeiro sabor:</label>
+                <select id="saborPizza">
+                    <option value="">Selecione um sabor</option>
+                    <option value="Calabresa">Calabresa</option>
+                    <option value="Mussarela">Mussarela</option>
+                    <option value="Portuguesa">Portuguesa</option>
+                    <option value="Frango com Catupiry">Frango com Catupiry</option>
+                    <option value="Quatro Queijos">Quatro Queijos</option>
+                </select>
+
+                <div id="campoSegundoSabor" hidden>
+                    <label for="segundoSabor">Segundo sabor:</label>
+                    <select id="segundoSabor" disabled>
+                        <option value="">Selecione o segundo sabor</option>
+                        <option value="Calabresa">Calabresa</option>
+                        <option value="Mussarela">Mussarela</option>
+                        <option value="Portuguesa">Portuguesa</option>
+                        <option value="Frango com Catupiry">Frango com Catupiry</option>
+                        <option value="Quatro Queijos">Quatro Queijos</option>
+                    </select>
+                </div>
+
+                <label for="tamanhoPizza">Tamanho:</label>
+                <select id="tamanhoPizza">
+                    <option value="">Selecione o tamanho</option>
+                    <option value="pequena">Pequena</option>
+                    <option value="media">Média</option>
+                    <option value="grande">Grande</option>
+                </select>
+
+                <label for="quantidadePizza">Quantidade:</label>
+                <input type="number" id="quantidadePizza" min="1" step="1" value="1">
+
+                <button type="button" id="adicionarPizza">Adicionar Pizza</button>
+
+                <h3>Bebidas</h3>
+
+                <label for="bebida">Produto:</label>
+                <select id="bebida">
+                    <option value="">Selecione uma bebida</option>
+                    <option value="Coca-Cola 2L">Coca-Cola 2L</option>
+                    <option value="Guaraná 2L">Guaraná 2L</option>
+                    <option value="Água">Água</option>
+                    <option value="Suco">Suco</option>
+                </select>
+
+                <label for="quantidadeBebida">Quantidade:</label>
+                <input type="number" id="quantidadeBebida" min="1" step="1" value="1">
+
+                <button type="button" id="adicionarBebida">Adicionar Bebida</button>
+
+                <h3>Adicionais</h3>
+
+                <label>
+                    <input type="checkbox" name="adicionais" value="Borda recheada">
+                    Borda recheada
+                </label>
+
+                <label>
+                    <input type="checkbox" name="adicionais" value="Queijo extra">
+                    Queijo extra
+                </label>
+
+                <label>
+                    <input type="checkbox" name="adicionais" value="Bacon">
+                    Bacon
+                </label>
+
+                <button type="button" id="adicionarAdicionais">
+                    Adicionar adicionais selecionados
+                </button>
+            </section>
+
+            <section>
+                <h2>Itens adicionados</h2>
+                <div id="listaItensPedido">
+                    <p>Nenhum produto adicionado.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Forma de Recebimento</h2>
+
+                <label for="tipoEntrega">Tipo:</label>
+                <select id="tipoEntrega" required>
+                    <option value="">Selecione</option>
+                    <option value="delivery">Delivery</option>
+                    <option value="retirada">Retirada no local</option>
+                </select>
+
+                <div id="camposEndereco" hidden>
+                    <h3>Endereço de Entrega</h3>
+
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" id="endereco">
+
+                    <label for="numero">Número:</label>
+                    <input type="text" id="numero">
+
+                    <label for="bairro">Bairro:</label>
+                    <input type="text" id="bairro">
+
+                    <label for="complemento">Complemento:</label>
+                    <input type="text" id="complemento">
+                </div>
+            </section>
+
+            <section>
+                <h2>Pagamento</h2>
+
+                <label for="formaPagamento">Forma de pagamento:</label>
+                <select id="formaPagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="PIX">PIX</option>
+                    <option value="Cartão de crédito">Cartão de crédito</option>
+                    <option value="Cartão de débito">Cartão de débito</option>
+                </select>
+            </section>
+
+            <section>
+                <h2>Observações do Pedido</h2>
+
+                <label for="observacoes">Observações:</label>
+                <textarea
+                    id="observacoes"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Ex.: sem cebola, entregar na portaria..."></textarea>
+            </section>
+
+            <section>
+                <h2>Resumo do Pedido</h2>
+
+                <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
+                <p>Taxa de entrega: <strong id="taxaEntrega">R$ 0,00</strong></p>
+                <h3>Total: <strong id="totalPedido">R$ 0,00</strong></h3>
+            </section>
+
+            <button type="submit" id="botaoFinalizarPedido">
+                Finalizar Pedido
+            </button>
+
+            <button type="reset" id="limparPedido">
+                Limpar Pedido
+            </button>
+
+            <button type="button" id="cancelarEdicao" hidden
+                onclick="window.location.href='pedidos'">
+                Cancelar edição
+            </button>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>Pizza Fácil &copy; 2026</p>
+    </footer>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/pedido.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Fácil | Pedidos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Pizza Fácil</h1>
+        <p>Sistema de Gerenciamento</p>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+
+        <section>
+            <h2>Gerenciamento de Pedidos</h2>
+            <p id="descricaoPedidos">
+                Consulte e acompanhe os pedidos da pizzaria.
+            </p>
+
+            <div id="acaoNovoPedido">
+                <a href="novo-pedido">Novo Pedido</a>
+            </div>
+        </section>
+
+        <!-- Indicadores que serão preenchidos pelo JavaScript -->
+        <section>
+            <h2 id="tituloResumoPedidos">Resumo dos Pedidos</h2>
+            <div id="resumoPedidos" class="dashboard-cards"></div>
+        </section>
+
+        <section>
+            <h2 id="tituloListaPedidos">Lista de Pedidos</h2>
+
+            <label for="buscarPedido">Pesquisar pedido:</label>
+            <input
+                type="search"
+                id="buscarPedido"
+                placeholder="Digite o número ou nome do cliente"
+            >
+
+            <label for="filtroStatusPedido">Filtrar por status:</label>
+            <select id="filtroStatusPedido">
+                <option value="">Todos os status</option>
+                <option value="Aguardando confirmação">Aguardando confirmação</option>
+                <option value="Confirmado">Confirmado</option>
+                <option value="Em preparo">Em preparo</option>
+                <option value="Pronto">Pronto</option>
+                <option value="Saiu para entrega">Saiu para entrega</option>
+                <option value="Concluído">Concluído</option>
+                <option value="Cancelado">Cancelado</option>
+            </select>
+
+            <button type="button" id="limparFiltrosPedido">
+                Limpar filtros
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Cliente</th>
+                        <th>Data</th>
+                        <th>Valor</th>
+                        <th>Entrega</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaPedidos"></tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Pizza Fácil &copy; 2026</p>
+    </footer>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/pedidos.js"></script>
+
+</body>
+</html>

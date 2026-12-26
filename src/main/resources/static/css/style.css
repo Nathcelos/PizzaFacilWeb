@@ -1,0 +1,632 @@
+/* 1. Cores do sistema */
+:root {
+    --vinho: #722F37;
+    --vinho-escuro: #542128;
+    --dourado: #C5A46D;
+    --fundo: #F7F4EF;
+    --branco: #FFFFFF;
+    --texto: #383432;
+    --texto-suave: #77716D;
+    --borda: #E8E1D8;
+    --sucesso: #43866A;
+    --alerta: #C18B36;
+}
+
+/* 2. Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* 3. Cabeçalho */
+header {
+    background-color: var(--branco);
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--borda);
+}
+
+header h1 {
+    color: var(--vinho);
+    font-size: 24px;
+}
+
+/* 4. Menu lateral */
+nav {
+    background-color: var(--vinho);
+    min-height: 100vh;
+    padding: 30px 18px;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav li {
+    margin-bottom: 8px;
+}
+
+nav a {
+    display: block;
+    color: #F8F2EC;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background-color: var(--vinho-escuro);
+    color: var(--dourado);
+}
+
+/* 5. Organização das páginas com menu */
+body:has(#menu) {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+
+body:has(#menu) header {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+body:has(#menu) #menu {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+body:has(#menu) main {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* 6. Conteúdo principal */
+main {
+    padding: 32px;
+    width: 100%;
+    max-width: 1500px;
+}
+
+section {
+    background-color: var(--branco);
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+section h2 {
+    color: var(--vinho);
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* 7. Formulários */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    font-size: 14px;
+    color: var(--texto);
+    background-color: var(--branco);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.15);
+}
+
+/* 8. Botões */
+button {
+    background-color: var(--vinho);
+    color: var(--branco);
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    margin-top: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: var(--vinho-escuro);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 9. Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background-color: var(--branco);
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #F3EEE7;
+    color: var(--vinho);
+}
+
+tr:hover td {
+    background-color: #FCFAF7;
+}
+
+/* 10. Responsividade */
+@media (max-width: 800px) {
+    body:has(#menu) {
+        display: block;
+    }
+
+    nav {
+        min-height: auto;
+    }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    nav li {
+        margin: 0;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    section {
+        padding: 16px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+
+
+/* MENU LATERAL E IDENTIDADE VISUAL */
+
+.sidebar {
+    background-color: var(--vinho);
+    min-height: 100vh;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    padding: 10px 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    margin-bottom: 25px;
+}
+
+.logo h2 {
+    color: #FFFFFF;
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #E5CDAE;
+    font-size: 12px;
+}
+
+.sidebar nav {
+    background: none;
+    min-height: auto;
+    padding: 0;
+}
+
+.sidebar nav ul {
+    list-style: none;
+}
+
+.sidebar nav li {
+    margin-bottom: 7px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #F8F2EC;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: var(--vinho-escuro);
+    color: var(--dourado);
+}
+
+.logout {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.logout a {
+    color: #E5CDAE;
+    text-decoration: none;
+    padding: 12px;
+    display: block;
+}
+
+.logout a:hover {
+    color: white;
+}
+
+/* CARTÕES DO PAINEL INICIAL */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.card {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--dourado);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.card h3 {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--vinho);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+@media (max-width: 1000px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/*TELA DE LOGIN*/
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #F7F4EF, #EDE3D8);
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-card {
+    background-color: var(--branco);
+    padding: 40px 35px;
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 10px 35px rgba(84, 33, 40, 0.10);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.login-logo h1 {
+    color: var(--vinho);
+    font-size: 32px;
+}
+
+.login-logo p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.login-card h2 {
+    color: var(--vinho);
+    margin-bottom: 5px;
+}
+
+.login-description {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-card button {
+    margin-top: 25px;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login-footer {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+}
+
+.login-logo img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.login-page {
+    background-image: url("/imagens/fundo-login.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* LOGO DO MENU LATERAL */
+
+.logo {
+    padding: 10px 5px 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.logo img {
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* PÁGINA ATUAL NO MENU */
+
+.sidebar nav a.ativo {
+    background-color: var(--vinho-escuro);
+    color: var(--dourado);
+    border-left: 4px solid var(--dourado);
+    font-weight: bold;
+}
+
+/* ORGANIZAÇÃO GERAL DAS PÁGINAS */
+
+body:has(#menu) {
+    grid-template-rows: auto 1fr auto;
+}
+
+body:has(#menu) #menu {
+    grid-row: 1 / 4;
+}
+
+body:has(#menu) header {
+    padding: 20px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+header p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+body:has(#menu) main {
+    width: 100%;
+    max-width: none;
+    padding: 30px 36px;
+}
+
+body:has(#menu) footer {
+    grid-column: 2;
+    padding: 18px 36px;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 12px;
+    border-top: 1px solid var(--borda);
+}
+
+/* AJUSTES PARA CELULAR */
+
+@media (max-width: 800px) {
+    .sidebar {
+        min-height: auto;
+    }
+
+    body:has(#menu) header {
+        padding: 18px;
+    }
+
+    body:has(#menu) main {
+        padding: 18px;
+    }
+
+    body:has(#menu) footer {
+        padding: 15px;
+    }
+}
+
+/* CABEÇALHO DAS PÁGINAS */
+
+body:has(#menu) header h1 {
+    font-size: 26px;
+    color: var(--vinho);
+    font-weight: 700;
+}
+
+body:has(#menu) header p {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* TÍTULOS DAS SEÇÕES */
+
+main section h2 {
+    color: var(--vinho);
+    font-size: 20px;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 18px;
+}
+
+/* TEXTO DE APOIO */
+
+main section > p {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+
+/* Indicadores da página de pedidos */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.dashboard-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E1D8;
+    border-left: 4px solid #722F37;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card h3 {
+    color: #77716D;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.dashboard-number {
+    color: #722F37;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 0 8px;
+}
+
+.dashboard-card small {
+    color: #77716D;
+}
+
+
+/* CORES DOS STATUS DOS PEDIDOS */
+
+.status-pedido {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-aguardando {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+
+.status-confirmado {
+    background-color: #DCEAF7;
+    color: #245580;
+}
+
+.status-preparo {
+    background-color: #FCE4D6;
+    color: #A64B16;
+}
+
+.status-pronto {
+    background-color: #DDF2E5;
+    color: #286442;
+}
+
+.status-entrega {
+    background-color: #E8DFF5;
+    color: #67428A;
+}
+
+.status-concluido {
+    background-color: #DDEDE5;
+    color: #286442;
+}
+
+.status-cancelado {
+    background-color: #F8DEDE;
+    color: #A33333;
+}

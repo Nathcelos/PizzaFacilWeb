@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Fácil | Cardápio</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Pizza Fácil</h1>
+        <p>Sistema de Gerenciamento</p>
+    </header>
+
+    <div id="menu"></div>
+
+    <main>
+
+        <section>
+            <h2>Gerenciamento do Cardápio</h2>
+            <p>Cadastre e gerencie os produtos da pizzaria.</p>
+        </section>
+
+        <!-- Cadastro de produtos -->
+        <section>
+            <h2>Cadastrar Produto</h2>
+
+            <form id="formProduto">
+
+                <div>
+                    <label for="nomeProduto">Nome do produto:</label>
+                    <input type="text" id="nomeProduto"
+                        name="nomeProduto" required>
+                </div>
+
+                <div>
+                    <label for="categoriaProduto">Categoria:</label>
+                    <select id="categoriaProduto"
+                        name="categoriaProduto" required>
+                        <option value="">Selecione</option>
+                        <option value="pizza">Pizza</option>
+                        <option value="bebida">Bebida</option>
+                        <option value="adicional">Adicional</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="descricaoProduto">Descrição:</label>
+                    <textarea id="descricaoProduto"
+                        name="descricaoProduto"
+                        rows="3"></textarea>
+                </div>
+
+                <!-- Preços para pizzas -->
+<div id="precosPizza" hidden>
+
+    <div>
+        <label for="precoPequena">Preço - Pequena:</label>
+        <input type="number" id="precoPequena"
+            name="precoPequena" min="0" step="0.01">
+    </div>
+
+    <div>
+        <label for="precoMedia">Preço - Média:</label>
+        <input type="number" id="precoMedia"
+            name="precoMedia" min="0" step="0.01">
+    </div>
+
+    <div>
+        <label for="precoGrande">Preço - Grande:</label>
+        <input type="number" id="precoGrande"
+            name="precoGrande" min="0" step="0.01">
+    </div>
+
+</div>
+
+<!-- Preço para bebidas e adicionais -->
+<div id="precoUnico" hidden>
+
+    <label for="precoProduto">Preço único:</label>
+    <input type="number" id="precoProduto"
+        name="precoProduto" min="0" step="0.01">
+
+</div>
+
+                <div>
+                    <label for="disponibilidadeProduto">
+                        Disponibilidade:
+                    </label>
+
+                    <select id="disponibilidadeProduto"
+                        name="disponibilidadeProduto" required>
+                        <option value="disponivel">Disponível</option>
+                        <option value="indisponivel">Indisponível</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="botaoSalvarProduto">
+    Cadastrar Produto
+</button>
+
+<button type="button" id="cancelarEdicaoProduto" hidden>
+    Cancelar edição
+</button>
+
+<button type="reset">Limpar</button>
+
+            </form>
+        </section>
+
+        <!-- Pesquisa -->
+        <section>
+            <h2>Consultar Produtos</h2>
+
+            <label for="pesquisaProduto">Pesquisar:</label>
+            <input type="search" id="pesquisaProduto"
+                placeholder="Digite o nome do produto">
+
+            <label for="filtroCategoria">Categoria:</label>
+            <select id="filtroCategoria">
+                <option value="">Todas</option>
+                <option value="pizza">Pizzas</option>
+                <option value="bebida">Bebidas</option>
+                <option value="adicional">Adicionais</option>
+            </select>
+
+            <button type="button" id="botaoPesquisarProduto">
+    Pesquisar
+</button>
+
+<button type="button" id="limparPesquisaProduto">
+    Limpar pesquisa
+</button>
+        </section>
+
+        <!-- Listagem -->
+        <section>
+            <h2>Produtos Cadastrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Preço</th>
+                        <th>Disponibilidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaProdutos">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Pizza Fácil &copy; 2026</p>
+    </footer>
+
+    <script src="/js/protecao.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/cardapio.js"></script>
+
+</body>
+</html>
